@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ketahanan Pangan TNI Angkatan Udara</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="wrapper header-inner">
+            <div>
+                <span class="sub-label">SWA BHUWANA PAKSA &bull; MABES TNI AU</span>
+                <h1>Ketahanan Pangan TNI Angkatan Udara</h1>
+                <p>Sistem input dan output pelaporan ketahanan pangan berjenjang dari Lanud, KODAU I, II, III hingga Mabes TNI AU.</p>
+            </div>
+            <div class="kodau-pills">
+                <span class="pill p1">KODAU I</span>
+                <span class="pill p2">KODAU II</span>
+                <span class="pill p3">KODAU III</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="site-nav" aria-label="Navigasi Utama">
+        <div class="wrapper">
+            <ul class="nav-menu">
+                <li><a href="#ringkasan-pangan" class="active">Ringkasan</a></li>
+                <li><a href="#bagian-output">Data Laporan</a></li>
+                <li><a href="#bagian-input">Input Laporan</a></li>
+                <li><a href="#narahubung-pangan">Narahubung</a></li>
+                <li><a href="#catatan-pelaporan">Alur Pelaporan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="wrapper main-grid">
+        <!-- KOLOM KIRI -->
+        <div class="left-column">
+            <section id="ringkasan-pangan" class="card card-biru">
+                <h2>Profil Ketahanan Pangan TNI Angkatan Udara</h2>
+                <p>
+                    Jajaran TNI Angkatan Udara mengelola lahan produktif, kolam budidaya, serta peternakan di lingkungan pangkalan udara (Lanud) pada wilayah KODAU I, KODAU II, dan KODAU III untuk mendukung ketersediaan pangan dan kesejahteraan bersama.
+                </p>
+            </section>
+
+            <section id="bagian-output" class="card card-langit">
+                <div class="card-header-row">
+                    <h2>Output Data Laporan</h2>
+                    <div class="summary-badges">
+                        <span class="badge-luas">Total Luas: <strong id="total-luas">0 Ha</strong></span>
+                        <span class="badge-hasil">Total Hasil: <strong id="total-hasil">0 Ton</strong></span>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <select id="filter-kodau" aria-label="Filter KODAU">
+                        <option value="ALL">Semua KODAU</option>
+                        <option value="KODAU I">KODAU I</option>
+                        <option value="KODAU II">KODAU II</option>
+                        <option value="KODAU III">KODAU III</option>
+                    </select>
+                    <input type="text" id="filter-cari" placeholder="Cari Lanud / Komoditas...">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>KODAU</th>
+                                <th>Lanud</th>
+                                <th>Sektor</th>
+                                <th>Komoditas</th>
+                                <th>Luas (Ha)</th>
+                                <th>Hasil (Ton)</th>
+                                <th>Pelapor</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="output-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- KOLOM KANAN (ASIDE) -->
+        <aside class="right-column">
+            <section id="bagian-input" class="card card-emas">
+                <h2>Input Laporan</h2>
+                <form id="form-pangan" class="form-stack">
+                    <div class="field">
+                        <label for="kodau">KODAU *</label>
+                        <select id="kodau" required>
+                            <option value="">-- Pilih KODAU --</option>
+                            <option value="KODAU I">KODAU I</option>
+                            <option value="KODAU II">KODAU II</option>
+                            <option value="KODAU III">KODAU III</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="lanud">Satuan / Lanud *</label>
+                        <select id="lanud" required disabled>
+                            <option value="">-- Pilih KODAU Terlebih Dahulu --</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="tanggal">Tanggal *</label>
+                        <input type="date" id="tanggal" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="sektor">Sektor *</label>
+                        <select id="sektor" required>
+                            <option value="Pertanian">Pertanian</option>
+                            <option value="Perikanan">Perikanan</option>
+                            <option value="Peternakan">Peternakan</option>
+                            <option value="Perkebunan">Perkebunan</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="komoditas">Komoditas *</label>
+                        <input type="text" id="komoditas" placeholder="Contoh: Padi, Jagung, Nila" required>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="luas">Luas (Ha) *</label>
+                            <input type="number" id="luas" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <div class="field">
+                            <label for="hasil">Hasil Panen (Ton) *</label>
+                            <input type="number" id="hasil" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="pelapor">Perwira Pelapor *</label>
+                        <input type="text" id="pelapor" placeholder="Pangkat, Nama, NRP" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Simpan Laporan</button>
+                </form>
+            </section>
+
+            <section id="narahubung-pangan" class="card card-biru">
+                <h2>Narahubung</h2>
+                <p class="info-line"><strong>Nama:</strong> Kapten Kes Suyanto</p>
+                <p class="info-line"><strong>No. HP / WA:</strong> <a href="tel:081322516078">081322516078</a></p>
+                <p class="info-line"><strong>Nama:</strong> Sertu Aditya Rachma Wijaya</p>
+                <p class="info-line"><strong>No. HP / WA:</strong> <a href="tel:085701297615">085701297615</a></p>
+            </section>
+
+            <article id="catatan-pelaporan" class="card card-langit">
+                <h2>Catatan Pelaporan</h2>
+                <ul class="bullet-list">
+                    <li>Pilih KODAU terlebih dahulu agar daftar Lanud muncul otomatis.</li>
+                    <li>Cantumkan luas lahan dalam Hektare (Ha) dan hasil panen dalam Ton.</li>
+                    <li>Gunakan filter KODAU atau kolom cari untuk menyaring data laporan.</li>
+                    <li>Periksa kembali pangkat, nama, dan NRP perwira pelapor sebelum menyimpan.</li>
+                </ul>
+            </article>
+        </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="wrapper">
+            <p>Ketahanan Pangan TNI Angkatan Udara &mdash; Swa Bhuwana Paksa</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
